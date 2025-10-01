@@ -2,7 +2,6 @@
 import { Image, useEffect } from 'react';
 const BASE_URL = "https://swapi.py4e.com/api";
 
-// Función para manejar la respuesta y errores
 async function handleResponse(response) {
   if (!response.ok) {
     throw new Error(`HTTP error! status: ${response.status}`);
@@ -11,13 +10,11 @@ async function handleResponse(response) {
   return data;
 }
 
-// Utilidad para extraer el id numérico del campo url
 function extractIdFromUrl(url) {
   const match = url && url.match(/(\d+)(?=\/$)/);
   return match ? match[1] : null;
 }
 
-// Servicio para obtener la lista de personajes (People)
 export const getPeople = async (dispatch) => {
   const data = await handleResponse(await fetch(`${BASE_URL}/people/`));
   if (!data.results || !Array.isArray(data.results)) {
@@ -28,7 +25,6 @@ export const getPeople = async (dispatch) => {
     return {
       ...person,
       id,
-      // Usar imagen de la API si existe, si no, fallback de visualguide
       image: person.image || `https://starwars-visualguide.com/assets/img/characters/${id}.jpg`,
     };
   });
@@ -38,7 +34,6 @@ export const getPeople = async (dispatch) => {
   });
 };
 
-// Servicio para obtener la lista de vehículos
 export const getVehicles = async (dispatch) => {
   const data = await handleResponse(await fetch(`${BASE_URL}/vehicles/`));
   if (!data.results || !Array.isArray(data.results)) {
@@ -58,7 +53,6 @@ export const getVehicles = async (dispatch) => {
   });
 };
 
-// Servicio para obtener la lista de planetas
 export const getPlanets = async (dispatch) => {
   const data = await handleResponse(await fetch(`${BASE_URL}/planets/`));
   if (!data.results || !Array.isArray(data.results)) {
@@ -78,7 +72,6 @@ export const getPlanets = async (dispatch) => {
   });
 };
 
-// Detalles centralizados
 export const getPersonById = async (id) => {
   const data = await handleResponse(await fetch(`${BASE_URL}/people/${id}/`));
   const normId = extractIdFromUrl(data.url) || String(id);

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-// Funciones para localStorage
 const getFavoritesFromLocalStorage = () => {
   const favs = localStorage.getItem("favorites");
   return favs ? JSON.parse(favs) : [];
@@ -12,13 +11,10 @@ const saveFavoritesToLocalStorage = (favorites) => {
 };
 
 export const Navbar = () => {
-  // Estado local para favoritos
   const [favorites, setFavorites] = useState([]);
 
-  // Leer favoritos al cargar
   useEffect(() => {
     setFavorites(getFavoritesFromLocalStorage());
-    // Escuchar cambios en localStorage desde otros componentes
     window.addEventListener("storage", () => {
       setFavorites(getFavoritesFromLocalStorage());
     });
@@ -27,7 +23,6 @@ export const Navbar = () => {
     };
   }, []);
 
-  // Eliminar favorito
   const removeFavorite = (id) => {
     const newFavs = favorites.filter((item) => item.id !== id);
     setFavorites(newFavs);
@@ -49,7 +44,6 @@ export const Navbar = () => {
           </span>
         </Link>
         <div className="ml-auto d-flex align-items-center gap-3">
-          {/* Dropdown de favoritos */}
           <div className="dropdown">
             <button
               className="btn btn-primary dropdown-toggle"
@@ -57,6 +51,7 @@ export const Navbar = () => {
               id="favoritesDropdown"
               data-bs-toggle="dropdown"
               aria-expanded="false"
+              data-bs-auto-close='false'
             >
               Favorites{" "}
               <span className="badge bg-dark">{favorites.length}</span>

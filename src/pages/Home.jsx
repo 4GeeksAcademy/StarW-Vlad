@@ -6,7 +6,6 @@ import { Link } from "react-router-dom";
 import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
 
 
-// Funciones para localStorage favoritos
 const getFavoritesFromLocalStorage = () => {
   const favs = localStorage.getItem("favorites");
   return favs ? JSON.parse(favs) : [];
@@ -58,24 +57,19 @@ export const Home = () => {
     loadPlanets();
   }, [dispatch]);
 
-  // Añadir a favoritos en localStorage
   const addFavoriteLocal = (item) => {
     const favs = getFavoritesFromLocalStorage();
-    // Evitar duplicados por id
     if (!favs.some(f => f.id === item.id)) {
       favs.push(item);
       saveFavoritesToLocalStorage(favs);
-      // Disparar evento para sincronizar Navbar
       window.dispatchEvent(new Event("storage"));
     }
   };
 
   return (
     <div className="text-center mt-5">
-      {/* Sección de personajes (People) en carrusel horizontal */}
       <div className="container my-4">
         <h2>People</h2>
-        {/* Carrusel horizontal con scroll */}
         <div
           className="d-flex flex-row gap-3 overflow-auto pb-3"
           style={{
@@ -94,7 +88,6 @@ export const Home = () => {
                   scrollSnapAlign: "start",
                 }}
               >
-                {/* Imagen del personaje (preferir la devuelta por la API) */}
                 <img
                   src={person.image || charactersImages[person.id] || `https://starwars-visualguide.com/assets/img/characters/${person.id}.jpg`}
                   className="card-img-top"
@@ -107,18 +100,14 @@ export const Home = () => {
                 />
                 <div className="card-body">
                   <h5 className="card-title">{person.name}</h5>
-                  {/* Aquí podrías mostrar más info si la tienes en el store */}
                   <p className="card-text mb-1">Eye-Color: {person.eye_color}</p>
                   <p className="card-text">Hair_Color: {person.hair_color}</p>
-                  {/* Botón para ver detalles (debería llevar a /single/:theId) */}
-                  {/* Usar Link para navegación SPA, no <a> */}
                   <Link
                     to={`/person/${person.id}`}
                     className="btn btn-primary me-2"
                   >
                     Learn more!
                   </Link>
-                  {/* Botón para añadir a favoritos */}
                   <button
                     className="btn btn-outline-warning"
                     onClick={() => addFavoriteLocal(person)}
@@ -135,10 +124,8 @@ export const Home = () => {
         </div>
       </div>
 
-	     {/* DESDE AQUIIIIIIIIIIIIIIIIIIII */}
       <div className="container my-4">
         <h2>Vehicles</h2>
-        {/* Carrusel horizontal con scroll */}
         <div
           className="d-flex flex-row gap-3 overflow-auto pb-3"
           style={{
@@ -157,7 +144,6 @@ export const Home = () => {
                   scrollSnapAlign: "start",
                 }}
               >
-                {/* Imagen del vehículo (preferir la devuelta por la API) */}
                 <img
                   src={vehicles.image || `https://starwars-visualguide.com/assets/img/vehicles/${vehicles.id}.jpg`}
                   className="card-img-top"
@@ -170,16 +156,13 @@ export const Home = () => {
                 />
                 <div className="card-body">
                   <h5 className="card-title">{vehicles.name}</h5>
-                  {/* Aquí podrías mostrar más info si la tienes en el store */}
                   <p className="card-text">Model: {vehicles.model}</p>
-                  {/* Botón para ver detalles (debería llevar a /single/:theId) */}
                   <Link
                     to={`/vehicles/${vehicles.id}`}
                     className="btn btn-primary me-2"
                   >
                     Learn more!
                   </Link>
-                  {/* Botón para añadir a favoritos */}
                   <button
                     className="btn btn-outline-warning"
                     onClick={() => addFavoriteLocal(vehicles)}
@@ -196,10 +179,8 @@ export const Home = () => {
         </div>
       </div>
 
-         {/* DESDE AQUIIIIIIIIIIIIIIIIIIII */}
       <div className="container my-4">
         <h2>Planets</h2>
-        {/* Carrusel horizontal con scroll */}
         <div
           className="d-flex flex-row gap-3 overflow-auto pb-3"
           style={{
@@ -218,7 +199,6 @@ export const Home = () => {
                   scrollSnapAlign: "start",
                 }}
               >
-                {/* Imagen del planeta (preferir la devuelta por la API) */}
                 <img
                   src={planets.image || `https://starwars-visualguide.com/assets/img/planets/${planets.id}.jpg`}
                   className="card-img-top"
@@ -241,7 +221,6 @@ export const Home = () => {
                   >
                     Learn more!
                   </Link>
-                  {/* Botón para añadir a favoritos */}
                   <button
                     className="btn btn-outline-warning"
                     onClick={() => addFavoriteLocal(planets)}
